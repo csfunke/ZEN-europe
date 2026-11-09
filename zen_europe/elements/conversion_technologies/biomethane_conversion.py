@@ -45,10 +45,13 @@ class BiomethaneConversion(ConversionTechnology):
 
     def _set_input_carrier(self) -> Attribute:
         """
-        Sets the input carrier of biomethane conversion to biomethane and heat.
+        Sets the input carrier of biomethane conversion to biomethane and industrial
+        heat.
         """
         return Attribute(
-            name="input_carrier", default_value=["biomethane", "heat"], element=self
+            name="input_carrier",
+            default_value=["biomethane", "industry_heat"],
+            element=self,
         )
 
     def _set_output_carrier(self) -> Attribute:
@@ -79,6 +82,9 @@ class BiomethaneConversion(ConversionTechnology):
         attr = self.conversion_factor
         dea_dataset = DEA(source_path=self.source_path)
         cf = dea_dataset.get_conversion_factor_biomethane_conversion()
+        for carrier_factor in cf:
+            if "heat" in carrier_factor:
+                carrier_factor["industry_heat"] = carrier_factor.pop("heat")
         source = SourceInformation(
             description=(
                 "The conversion factor of biomethane conversion is obtained from "

@@ -45,10 +45,12 @@ class DAC(ConversionTechnology):
 
     def _set_input_carrier(self) -> Attribute:
         """
-        Sets the input carrier of DAC to electricity and heat.
+        Sets the input carrier of DAC to electricity and industrial heat.
         """
         return Attribute(
-            name="input_carrier", default_value=["electricity", "heat"], element=self
+            name="input_carrier",
+            default_value=["electricity", "industry_heat"],
+            element=self,
         )
 
     def _set_output_carrier(self) -> Attribute:
@@ -77,6 +79,9 @@ class DAC(ConversionTechnology):
         attr = self.conversion_factor
         dea_dataset = DEA(source_path=self.source_path)
         cf = dea_dataset.get_conversion_factor_DAC()
+        for carrier_factor in cf:
+            if "heat" in carrier_factor:
+                carrier_factor["industry_heat"] = carrier_factor.pop("heat")
         source = SourceInformation(
             description=(
                 "The conversion factor of DAC is a manually derived value "

@@ -120,6 +120,7 @@ class TechnologyDiffusionMannhardt(Dataset[dict[str, pd.DataFrame]]):
         "photovoltaics",
         "natural_gas_boiler",
         "heat_pump",
+        "heat_pump_industry",
         "oil_boiler",
         "biomass_boiler",
         "hard_coal_boiler",

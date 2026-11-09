@@ -12,6 +12,7 @@ from .gasoline import Gasoline
 from .hard_coal import HardCoal
 from .heat import Heat
 from .hydrogen import Hydrogen
+from .industry_heat import IndustryHeat
 from .kerosene import Kerosene
 from .lignite import Lignite
 from .lng import LNG
@@ -56,6 +57,7 @@ __all__ = [
     "LNG",
     "NaturalGas",
     "Heat",
+    "IndustryHeat",
     "PassengerMileage",
     "TruckMileage",
     "CrudeOil",

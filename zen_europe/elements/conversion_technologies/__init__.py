@@ -27,6 +27,7 @@ from .HDT_diesel import HDT_diesel
 from .HDT_FCEV import HDT_FCEV
 from .heat_pump import HeatPump
 from .heat_pump_DH import HeatPumpDH
+from .heat_pump_industry import HeatPumpIndustry
 from .hydrogen_FC_ship import HydrogenFCShip
 from .ICE_diesel import ICE_diesel
 from .ICE_petrol import ICE_petrol
@@ -76,6 +77,7 @@ __all__ = [
     "WastePlant",
     "NaturalGasBoiler",
     "HeatPump",
+    "HeatPumpIndustry",
     "OilBoiler",
     "BiomassBoiler",
     "ElectrodeBoiler",

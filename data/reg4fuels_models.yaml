@@ -1,8 +1,8 @@
 models:
-  Reg4Fuels_V24:
+  Reg4Fuels_V25:
     settings:
       scenario:
-        sensitivity_reg4fuels: false
+        sensitivity_reg4fuels: true
       time:
         reference_year: 2050
         last_year: 2050
@@ -26,22 +26,4 @@ models:
   #       set_carriers:
   #         - renewable_energy_credit
 
-  Reg4Fuels_V24_net_import_limits:
-    settings:
-      scenario:
-        sensitivity_transport_limits: true
 
-  Reg4Fuels_V24_net_import_limits_winter:
-    settings:
-      scenario:
-        sensitivity_transport_limits: true 
-
-  Reg4Fuels_V24_net_survival:
-    settings:
-      scenario:
-        sensitivity_net_survival: true
-
-  Reg4Fuels_V24_net_survival_winter:
-    settings:
-      scenario:
-        sensitivity_net_survival: true

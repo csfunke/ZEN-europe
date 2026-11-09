@@ -18,7 +18,25 @@ models:
       time:
         time_series_year: 2019 
         weather_year: 2012     
+  Reg4Fuels_V24_net_import_limits:
+    settings:
+      scenario:
+        sensitivity_transport_limits: true
 
+  Reg4Fuels_V24_net_import_limits_winter:
+    settings:
+      scenario:
+        sensitivity_transport_limits: true 
+
+  Reg4Fuels_V24_net_survival:
+    settings:
+      scenario:
+        sensitivity_net_survival: true
+
+  Reg4Fuels_V24_net_survival_winter:
+    settings:
+      scenario:
+        sensitivity_net_survival: true
 
   # Reg4Fuels_V20_pathway:
   #   system:
