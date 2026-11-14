@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pandas as pd
+
 from zen_europe.datasets.dataset_collections.transport_technologies_costs import (
     TransportTechnologiesCosts,
 )
@@ -16,6 +18,7 @@ from zen_europe.utils.constants import Constants
 if TYPE_CHECKING:
     from zen_creator.model import Model
 
+from zen_creator import Scenario
 from zen_creator.datasets.datasets.metadata import AssumptionInformation
 from zen_creator.elements import TransportTechnology
 from zen_creator.utils.attribute import Attribute
@@ -26,6 +29,9 @@ class CarbonPipeline(TransportTechnology):
     transport technology."""
 
     name: str = "carbon_pipeline"
+    SWITZERLAND_GERMANY_CAPACITY = 1_000.0  # tCO2/h
+    SWITZERLAND_GERMANY_CONSTRUCTION_YEAR = 2041
+    SWITZERLAND_GERMANY_EDGES = ("CH-DE", "DE-CH")
 
     def __init__(self, model: Model, power_unit: str = "tCO2/h"):
         super().__init__(model=model, power_unit=power_unit)
@@ -81,6 +87,51 @@ class CarbonPipeline(TransportTechnology):
     #     )
     #     return transport_costs.get_opex_specific_fixed_per_distance(self)
 
+    def _set_capacity_existing(self) -> Attribute:
+        """Add the planned Switzerland-Germany carbon-pipeline scenario."""
+        attr = self.capacity_existing
+        if not self.settings.investment.use_existing_capacities:
+            return attr.set_data(
+                default_value=0,
+                source=AssumptionInformation(
+                    description="We do not consider existing capacities.",
+                ),
+            )
+
+        set_edges = self.model.energy_system.set_edges.df
+        if set_edges is None:
+            raise ValueError(
+                "The carbon-pipeline capacity cannot be defined because the "
+                "energy system defines no edges."
+            )
+        edges = [
+            edge for edge in self.SWITZERLAND_GERMANY_EDGES if edge in set_edges.index
+        ]
+        index = pd.MultiIndex.from_product(
+            [edges, [self.SWITZERLAND_GERMANY_CONSTRUCTION_YEAR]],
+            names=["edge", "year_construction"],
+        )
+        capacity = pd.Series(
+            self.SWITZERLAND_GERMANY_CAPACITY,
+            index=index,
+            name="capacity_existing",
+        )
+        attr.set_data(
+            default_value=0,
+            unit="tCO2/h",
+            source=AssumptionInformation(
+                description=(
+                    "The carbon_pipeline scenario assumes a carbon pipeline "
+                    "between Switzerland and Germany with 1 ktCO2/h of "
+                    "capacity in both directions from construction year 2041."
+                ),
+            ),
+        )
+        attr.add_scenarios(
+            [Scenario("carbon_pipeline", df=capacity, suffix="scenario")]
+        )
+        return attr
+
     def _set_capacity_addition_unbounded(self) -> Attribute:
         """
         Sets the unbounded capacity addition of carbon pipeline.
@@ -122,5 +173,5 @@ class CarbonPipeline(TransportTechnology):
     # TODO: transport_loss_factor_linear is never written in the legacy
     # pipeline (only its unit is set), so the framework default of 0 applies.
 
-    # TODO: capacity_existing and capacity_limit have no data source in the
-    # legacy pipeline, so the framework defaults of 0 and infinity apply.
+    # TODO: capacity_limit has no data source in the legacy pipeline, so the
+    # framework default of infinity applies.
