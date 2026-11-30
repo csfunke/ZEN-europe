@@ -193,7 +193,11 @@ class CarbonStorage(ConversionTechnology):
             attr = OG_extraction_db.get_capacity_limit_carbon_storage(self)
             return self._add_reg4fuels_capacity_scenarios(attr)
         attr = self.capacity_limit
-        data = cast(pd.Series, self.capacity_existing.df).groupby("node").sum()
+        # Keep today's projects as the limit even when existing capacities are off.
+        iogp_projects = IOGPCarbonStorageProjects(
+            settings=self.settings, source_path=self.source_path
+        )
+        data = iogp_projects.calculate_capacity_existing().groupby("node").sum()
         data.name = "capacity_limit"
         attr.set_data(
             default_value=0,
@@ -205,9 +209,7 @@ class CarbonStorage(ConversionTechnology):
                     "existing capacity from the IOGP report, which includes "
                     "all planned and under construction projects. "
                 ),
-                metadata=cast(
-                    SourceInformation, self.capacity_existing.sources[-1]
-                ).metadata,
+                metadata=iogp_projects.metadata,
             ),
         )
         return self._add_reg4fuels_capacity_scenarios(attr)
