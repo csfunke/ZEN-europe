@@ -611,7 +611,9 @@ class TechnologyCostDatabase(DatasetCollection):
         key = (technology, variable, plant_size)
         if key not in self._rows_cache:
             self._rows_cache[key] = self._read_rows(technology, variable, plant_size)
-        return self._rows_cache[key]
+        rows = self._rows_cache[key]
+        self.mark_used(*rows["agency"].unique())
+        return rows
 
     def _read_rows(
         self, technology: str, variable: str, plant_size: str | None

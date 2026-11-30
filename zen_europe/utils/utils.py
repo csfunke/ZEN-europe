@@ -1,37 +1,14 @@
-import functools
 import logging
-from collections.abc import Callable
-from typing import Any, TypeVar, Union, cast, overload
+from typing import Any, Union, cast, overload
 
 import numpy as np
 import pandas as pd
-from zen_creator import Technology
+from zen_creator import Technology, instance_cache  # noqa: F401
 
 MIN_CAPACITY_ADDITION = 1e-5
 # ISO 3166-1 alpha-2 codes that differ from the model's node codes.
 ISO2_TO_NODE = {"GR": "EL", "GB": "UK"}
 NODE_TO_ISO2 = {node: iso2 for iso2, node in ISO2_TO_NODE.items()}
-
-F = TypeVar("F", bound=Callable[..., Any])
-
-
-def instance_cache(method: F) -> F:
-    """Memoize a method per instance, keyed by its arguments."""
-
-    @functools.wraps(method)
-    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
-        try:
-            cache = self._instance_cache
-        except AttributeError:
-            cache = {}
-            self._instance_cache = cache
-        key = (method.__name__, args, tuple(sorted(kwargs.items())))
-        if key not in cache:
-            cache[key] = method(self, *args, **kwargs)
-        return cache[key]
-
-    return cast(F, wrapper)
-
 
 def class_attribute(element: Technology, name: str) -> Any:
     """Return an attribute defined by a concrete technology class."""

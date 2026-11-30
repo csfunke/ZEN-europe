@@ -7,9 +7,6 @@ import pandas as pd
 from zen_europe.datasets.datasets.carrier.truck_standard_load_profiles import (
     TruckStandardLoadProfiles,
 )
-from zen_europe.datasets.datasets.technology.truck_technologies_icct import (
-    TruckTechnologiesICCT,
-)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -22,7 +19,6 @@ from zen_creator import Attribute, Carrier, ConversionTechnology, DatasetCollect
 from zen_creator.utils.attribute import SourceInformation
 from zen_creator.utils.settings import Settings
 
-from zen_europe.datasets.datasets.carrier.eurostat import Eurostat
 from zen_europe.datasets.datasets.carrier.statistical_pocketbook_transport import (
     StatisticalPocketbookTransport,
 )
@@ -44,14 +40,12 @@ class TruckMileageDemand(DatasetCollection):
             raise ValueError("source_path must be set to load the dataset collection.")
 
         return {
-            "eurostat": Eurostat(self.settings, self.source_path),
             "statistical_pocketbook_transport": StatisticalPocketbookTransport(
                 self.settings, self.source_path
             ),
             "truck_standard_load_profiles": TruckStandardLoadProfiles(
                 self.settings, self.source_path
             ),
-            "truck_technologies": TruckTechnologiesICCT(self.source_path),
         }
 
     def get_demand(self, element: Carrier) -> Attribute:
