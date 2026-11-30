@@ -1094,8 +1094,10 @@ class DEA(Dataset[pd.DataFrame]):
 
         Hydrogen production via PEMEC electrolysis for 100 MW plant,
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
+        Version: August 2026.
         """
-        return [{"electricity": {"default_value": 1 / 0.526, "unit": "GW/GW"}}]
+        efficiency = 0.601  # LHV
+        return [{"electricity": {"default_value": 1 / efficiency, "unit": "GW/GW"}}]
 
     def get_conversion_factor_anaerobic_digestion(self):
         """returns the conversion factor for anaerobic digestion.
@@ -1142,17 +1144,19 @@ class DEA(Dataset[pd.DataFrame]):
 
         Values from the DEA technology catalogue for renewable fuels
         (Hydrogen to Jet Fuel), normalized to the oil reference carrier,
-        assuming all output is kerosene-equivalent oil.
+        assuming all output is kerosene-equivalent oil. Hydrogen, power and heat are
+        reported per MWh of total input and normalized by oil output. CO2 consumption
+        is reported per tonne of FT liquids output and must not be normalized again.
         https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels
         """
         oil_per_input = 0.65  # MWh oil / MWh input
-        # DEA tonFTtoGWh = 44 GWh / 3.6 (GJ->GWh not applicable, ton basis) / 1000
-        ton_ft_to_gwh = 44 / (Constants.GJ_PER_MWH * 1000)  # GWh/ton
+        co2_per_ton_ft = 4.3  # tCO2 / t FT liquids
+        ton_ft_to_gwh = 44 / (Constants.GJ_PER_MWH * 1000)  # GWh/t, LHV 44 GJ/t
         return [
             {"hydrogen": {"default_value": 0.995 / oil_per_input, "unit": "GWh/GWh"}},
             {
                 "carbon": {
-                    "default_value": (4.3 / ton_ft_to_gwh / 1000) / oil_per_input,
+                    "default_value": co2_per_ton_ft / ton_ft_to_gwh / 1000,
                     "unit": "ktCO2/GWh",
                 }
             },
