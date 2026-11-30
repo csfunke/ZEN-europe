@@ -24,13 +24,28 @@ class Constants:
     """1 MWh = 3.6 GJ, from the definition 1 Wh = 3600 J."""
 
     GJ_PER_GWH: float = 1000 * GJ_PER_MWH
-    """1 GWh = 3600 GJ."""
+    """1 GWh = 3600 GJ. Also kJ per kWh."""
+
+    KELVIN_AT_ZERO_CELSIUS: float = 273.15
+    """Temperature in K = temperature in degrees Celsius + 273.15."""
 
     TOE_PER_MWH: float = 0.0859845
     """IEA definition: 1 toe = 41.868 GJ = 11.63 MWh, so 1 MWh = 0.0859845 toe."""
 
+    GJ_PER_KTOE: float = 1000 * GJ_PER_MWH / TOE_PER_MWH
+    """Gigajoules per kilotonne of oil equivalent."""
+
+    GWH_PER_KTOE: float = 1 / TOE_PER_MWH
+    """Gigawatt-hours per kilotonne of oil equivalent."""
+
     KM_PER_MILE: float = 1.609344
     """International mile, 1 mile = 1609.344 m."""
+
+    MT_PER_GT: float = 1e3
+    """Megatonnes per gigatonne."""
+
+    KT_PER_GT: float = 1e6
+    """Kilotons (gigagrams) per gigatonne."""
 
     BARREL_PER_TON: float = 7.46
     """Conversion factor from tons of crude oil to barrels."""
@@ -53,13 +68,13 @@ class Constants:
     METHANOL_KWH_PER_KG: float = 5.54
     """ lhv, https://www.engineeringtoolbox.com/fuels-higher-calorific-values-d_169.html"""
 
-    AMMONIA_GWH_PER_TON: float = 18.9 / 3600
+    AMMONIA_GWH_PER_TON: float = 18.9 / GJ_PER_GWH
     """ https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels"""
 
-    BIOCHAR_GWH_PER_TON: float = 25 / 3600
+    BIOCHAR_GWH_PER_TON: float = 25 / GJ_PER_GWH
     """ https://ens.dk/en/analyses-and-statistics/technology-data-renewable-fuels"""
 
-    DIESEL_KWH_PER_LITER: float = 36 / 3.6
+    DIESEL_KWH_PER_LITER: float = 36 / GJ_PER_MWH
     """lhv, from MJ/l to KWH/l, https://www.engineeringtoolbox.com/fuels-higher-calorific-values-d_169.html"""
 
     DENSITY_OIL: float = 800

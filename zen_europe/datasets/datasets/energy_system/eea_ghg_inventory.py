@@ -9,6 +9,7 @@ from zen_creator import Dataset
 from zen_creator.datasets.datasets.metadata import MetaData
 
 from zen_europe.settings.cache import get_active_cache_settings
+from zen_europe.utils.constants import Constants
 
 # The inventory is downloaded once, reduced to a single pollutant and then read
 # back from this directory, so that building a model does not depend on the EEA
@@ -26,8 +27,6 @@ _COLUMNS = [
 ]
 
 # Emissions are reported in Gg, the carbon budget is accounted in Gt.
-_GG_PER_GT = 1e6
-
 # UNFCCC sector codes of the sectors that ZEN-europe models. The codes are
 # stable across inventory versions, the sector names are not: up to v27 they
 # read "1.A.1.a - Public Electricity and Heat Production" and from v30 on
@@ -223,7 +222,7 @@ class EEAGreenhouseGasInventory(Dataset[pd.DataFrame]):
         """
         codes = self.get_sector_codes(sectors)
         emissions = self._select(codes, nodes)
-        return emissions.loc[:, start_year:] / _GG_PER_GT
+        return emissions.loc[:, start_year:] / Constants.KT_PER_GT
 
     def get_emissions_total(
         self,
@@ -244,7 +243,7 @@ class EEAGreenhouseGasInventory(Dataset[pd.DataFrame]):
         if include_international_transport:
             codes += INTERNATIONAL_TRANSPORT_CODES
         emissions = self._select(codes, nodes).sum()
-        return emissions.loc[start_year:] / _GG_PER_GT
+        return emissions.loc[start_year:] / Constants.KT_PER_GT
 
     def get_emissions(
         self,

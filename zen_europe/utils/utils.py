@@ -10,6 +10,7 @@ MIN_CAPACITY_ADDITION = 1e-5
 ISO2_TO_NODE = {"GR": "EL", "GB": "UK"}
 NODE_TO_ISO2 = {node: iso2 for iso2, node in ISO2_TO_NODE.items()}
 
+
 def class_attribute(element: Technology, name: str) -> Any:
     """Return an attribute defined by a concrete technology class."""
     return getattr(element, name)

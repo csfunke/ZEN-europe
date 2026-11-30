@@ -11,6 +11,7 @@ from zen_creator import Dataset
 from zen_creator.datasets.datasets.metadata import MetaData
 
 from zen_europe.settings.cache import get_active_cache_settings
+from zen_europe.utils.constants import Constants
 
 # The workbook is downloaded once, reduced to a single pollutant and then read
 # back from this directory, so that building a model does not depend on the
@@ -18,8 +19,6 @@ from zen_europe.settings.cache import get_active_cache_settings
 _CACHE_DIRECTORY = ("01-energy_system", "desnz_ghg_inventory")
 
 # Emissions are reported in Mt, the carbon budget is accounted in Gt.
-_MT_PER_GT = 1e3
-
 # The UK reports along its own territorial emission statistics (TES) hierarchy,
 # not along the UNFCCC categories that the EEA inventory uses.
 INDEX_NAMES = ["tes_sector", "tes_subsector", "tes_category"]
@@ -269,7 +268,7 @@ class DESNZGreenhouseGasInventory(Dataset[pd.DataFrame]):
         """
         categories = self.get_sector_categories(sectors)
         emissions = self._select(categories)
-        return emissions.loc[:, start_year:] / _MT_PER_GT
+        return emissions.loc[:, start_year:] / Constants.MT_PER_GT
 
     def get_emissions_total(
         self,
@@ -291,7 +290,7 @@ class DESNZGreenhouseGasInventory(Dataset[pd.DataFrame]):
         if international:
             bunkers = self._select(international)
             emissions = emissions + bunkers.sum()
-        return emissions.loc[start_year:] / _MT_PER_GT
+        return emissions.loc[start_year:] / Constants.MT_PER_GT
 
     def get_emissions(
         self,

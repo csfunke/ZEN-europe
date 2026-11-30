@@ -7,6 +7,7 @@ import pandas as pd
 from zen_europe.datasets.datasets.carrier.truck_standard_load_profiles import (
     TruckStandardLoadProfiles,
 )
+from zen_europe.utils.constants import Constants
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -111,7 +112,9 @@ class TruckMileageDemand(DatasetCollection):
         """
         slp_country = self._get_hourly_demand(element=element)
         total_demand = self._get_total_demand(element=element)
-        peak_demand_share = (slp_country / (total_demand / 8760)).max()
+        peak_demand_share = (
+            slp_country / (total_demand / Constants.HOURS_PER_YEAR)
+        ).max()
         return peak_demand_share
 
     def get_max_load(self, element: ConversionTechnology) -> Attribute:

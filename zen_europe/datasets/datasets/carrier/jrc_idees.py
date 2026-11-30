@@ -65,7 +65,6 @@ _JRC_IDEES_TES_ROWS = {
     "Hot water": "water_heating",
 }
 _JRC_IDEES_VEHICLE_KM_HEADER = "Vehicle-km driven (mio km)"
-_KTOE2GWH = 1 / Constants.TOE_PER_MWH  # ktoe (useful energy) -> GWh
 
 
 class JRCIDEES(Dataset[pd.DataFrame]):
@@ -189,7 +188,7 @@ class JRCIDEES(Dataset[pd.DataFrame]):
         )
         data = data[data["category"].isin(_JRC_IDEES_TES_ROWS)]
         data["category"] = data["category"].map(_JRC_IDEES_TES_ROWS)
-        return data.set_index("category")[year_cols] * _KTOE2GWH
+        return data.set_index("category")[year_cols] * Constants.GWH_PER_KTOE
 
     @cached_property
     def _passenger_car_vehicle_km(self) -> pd.DataFrame:
