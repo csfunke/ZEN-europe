@@ -20,7 +20,6 @@ class CacheSettings(SettingsCategory):
     overwrite_eea_ghg_inventory: bool = False
     overwrite_global_carbon_budget: bool = False
     overwrite_desnz_ghg_inventory: bool = False
-    overwrite_worldbank_co2_emissions: bool = False
     overwrite_worldbank_population: bool = False
     overwrite_ecb: bool = False
     overwrite_jrc_idees: bool = False
@@ -28,7 +27,6 @@ class CacheSettings(SettingsCategory):
     overwrite_pan_european_climate_database: bool = False
     overwrite_passenger_cars_cox: bool = False
     overwrite_glohydrores: bool = False
-    overwrite_jrc_hydro_power_database: bool = False
     overwrite_pecd_hydro_capacities: bool = False
     overwrite_powerplantmatching: bool = False
     overwrite_dac_costs_sievert: bool = False
@@ -106,7 +104,6 @@ CACHE_PROVIDERS = (
             "01-energy_system/desnz_ghg_inventory/*.csv",
             "01-energy_system/eea_ghg_inventory/*.csv",
             "01-energy_system/global_carbon_budget/*.csv",
-            "01-energy_system/worldbank_co2_emissions/*.csv",
             "01-energy_system/worldbank_population/*.csv",
         ),
     ),
@@ -148,11 +145,6 @@ CACHE_PROVIDERS = (
             "03-technology/capacity_existing/glohydrores_data.feather",
             "03-technology/capacity_existing/glohydrores_data_raw.feather",
         ),
-    ),
-    CacheProvider(
-        "jrc_hydro_power_database",
-        CacheArtifactKind.DOWNLOADED_SOURCE,
-        ("03-technology/capacity_existing/jrc_hydro_power_database_data.feather",),
     ),
     CacheProvider(
         "pecd_hydro_capacities",

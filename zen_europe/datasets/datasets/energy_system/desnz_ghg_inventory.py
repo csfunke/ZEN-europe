@@ -330,12 +330,3 @@ class DESNZGreenhouseGasInventory(Dataset[pd.DataFrame]):
         if missing:
             raise ValueError(f"The workbook does not report the categories {missing}.")
         return self.data.loc[categories]
-
-
-class DESNZGreenhouseGasInventoryAllGHG(DESNZGreenhouseGasInventory):
-    """All UK greenhouse gas emissions in CO2 equivalents."""
-
-    name = "desnz_ghg_inventory_all_ghg"
-
-    SHEET = "1.2"
-    GAS = "Total"

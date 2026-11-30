@@ -317,12 +317,3 @@ class EEAGreenhouseGasInventory(Dataset[pd.DataFrame]):
             [codes, common_nodes], names=self.data.index.names
         )
         return self.data.reindex(index)
-
-
-class EEAGreenhouseGasInventoryAllGHG(EEAGreenhouseGasInventory):
-    """All greenhouse gas emissions in CO2 equivalents, as reported to the UNFCCC."""
-
-    name = "eea_ghg_inventory_all_ghg"
-
-    POLLUTANT = "All greenhouse gases - (CO2 equivalent)"
-    UNIT = "Gg CO2 equivalent"

@@ -339,56 +339,6 @@ class TechnologyCostDatabase(DatasetCollection):
         )
         return data, agencies
 
-    def check_if_available(self, technology: str, variable: str | None = None) -> bool:
-        """Whether any agency reports data for `technology` (optionally `variable`)."""
-        for dataset in self.data.values():
-            df = cast(Any, dataset).get_costs()
-            if technology not in df.index.get_level_values("technology"):
-                continue
-            if variable is None:
-                return True
-            if variable in df.xs(technology, level="technology").index.get_level_values(
-                "variable"
-            ):
-                return True
-        return False
-
-    def export_cost_table(
-        self,
-        path: Path,
-        technologies: list[str] | None = None,
-        plant_size: str | None = None,
-        reference_year: int | None = None,
-    ) -> pd.DataFrame:
-        """Export a min/mean/max cost table (capex, fopex, vopex) to Excel.
-
-        This is the numeric-export counterpart of the legacy script's
-        `save_cost_curves`; the matplotlib `plot_cost_curves` figure export
-        was intentionally not ported.
-        """
-        reference_year = reference_year or self.settings.time.reference_year
-        if technologies is None:
-            technologies = sorted(self._available_technologies())
-
-        table: dict[tuple[str, str, str], pd.Series] = {}
-        units: dict[tuple[str, str, str], str] = {}
-        for technology in technologies:
-            for variable in COST_VARIABLES:
-                for metric in ("min", "mean", "max"):
-                    series = self._aggregate(
-                        technology, variable, plant_size, metric, reference_year
-                    )
-                    if series.empty:
-                        continue
-                    key = (technology, variable, metric)
-                    table[key] = series
-                    units[key] = self._unit_for(technology, variable, plant_size)
-        cost_df = pd.DataFrame(table).T
-        cost_df.index.names = ["technology", "variable", "metric"]
-        cost_df.insert(0, "unit", pd.Series(units))
-        cost_df.to_excel(path)
-        return cost_df
-
     # -------- aggregation internals ------------------
     def _get_attribute_data(
         self,
@@ -655,13 +605,6 @@ class TechnologyCostDatabase(DatasetCollection):
             f" plant size {plant_size}: {rows['unit'].unique()}"
         )
         return str(rows["unit"].iloc[0])
-
-    def _available_technologies(self) -> set[str]:
-        technologies: set[str] = set()
-        for dataset in self.data.values():
-            df = cast(Any, dataset).get_costs()
-            technologies.update(df.index.get_level_values("technology"))
-        return technologies
 
     @staticmethod
     def _reindex_to_years(series: pd.Series, years: pd.Index) -> pd.Series:

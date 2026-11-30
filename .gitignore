@@ -13,7 +13,6 @@ test.py
 /data/raw_data/01-energy_system/desnz_ghg_inventory/*.csv
 /data/raw_data/01-energy_system/eea_ghg_inventory/*.csv
 /data/raw_data/01-energy_system/global_carbon_budget/*.csv
-/data/raw_data/01-energy_system/worldbank_co2_emissions/*.csv
 /data/raw_data/01-energy_system/worldbank_population/*.csv
 /data/raw_data/02-carrier/entsoe/*.feather
 /data/raw_data/02-carrier/entsoe/*.json
@@ -26,7 +25,6 @@ test.py
 /data/raw_data/03-technology/capacity_existing/transport/unece/*.feather
 /data/raw_data/03-technology/capacity_existing/glohydrores_data.feather
 /data/raw_data/03-technology/capacity_existing/glohydrores_data_raw.feather
-/data/raw_data/03-technology/capacity_existing/jrc_hydro_power_database_data.feather
 /data/raw_data/03-technology/capacity_existing/PECD-hydro-capacities.csv
 /data/raw_data/03-technology/capacity_existing/processed_powerplantmatching_data_raw.feather
 /data/raw_data/03-technology/climate_data/*_raw.zip
