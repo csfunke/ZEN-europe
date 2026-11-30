@@ -58,7 +58,7 @@ class TruckStandardLoadProfiles(Dataset[pd.Series]):
             publication="Nature Energy",
             publication_year=2021,
             url="https://www.nature.com/articles/s41560-021-00855-0",
-            doi="10.1038/s41560-021-00855-0",
+            doi="https://doi.org/10.1038/s41560-021-00855-0",
             note="Supplementary Figure 8, 100 EVs, Constant min. power",
         )
 

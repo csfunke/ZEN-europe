@@ -90,7 +90,7 @@ class DIW(Dataset[pd.DataFrame]):
             author=["Wolf-Peter Schill", "Alexander Zerrahn", "Fabian Kunz"],
             publication="DIW Data Documentation 94",
             publication_year=2018,
-            url="https://www.diw.de/documents/publikationen/73/diw_01.c.573921.de/diwkompakt_2018-128.pdf",
+            url="https://www.diw.de/documents/publikationen/73/diw_01.c.594273.de/diw_datadoc_2018-094.pdf",
         )
 
     def _set_path(self) -> Path | None:

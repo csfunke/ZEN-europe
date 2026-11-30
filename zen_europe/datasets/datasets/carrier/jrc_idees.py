@@ -97,6 +97,7 @@ class JRCIDEES(Dataset[pd.DataFrame]):
             publication="JRC",
             publication_year=2026,
             url="https://publications.jrc.ec.europa.eu/repository/handle/JRC144707",
+            doi="https://doi.org/10.2760/6945021",
         )
 
     def _set_path(self) -> Path | None:

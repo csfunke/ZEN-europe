@@ -216,7 +216,7 @@ class PassengerCarsCox(Dataset[pd.DataFrame]):
             publication="Applied Energy",
             publication_year=2020,
             url=("https://www.sciencedirect.com/science/article/pii/S030626192030533X"),
-            doi="10.1016/j.apenergy.2020.115021",
+            doi="https://doi.org/10.1016/j.apenergy.2020.115021",
         )
 
     def _set_path(self) -> Path | None:
