@@ -8,6 +8,9 @@ import pandas as pd
 from zen_creator import Technology
 
 MIN_CAPACITY_ADDITION = 1e-5
+# ISO 3166-1 alpha-2 codes that differ from the model's node codes.
+ISO2_TO_NODE = {"GR": "EL", "GB": "UK"}
+NODE_TO_ISO2 = {node: iso2 for iso2, node in ISO2_TO_NODE.items()}
 
 F = TypeVar("F", bound=Callable[..., Any])
 

@@ -32,6 +32,7 @@ class CacheSettings(SettingsCategory):
     overwrite_pecd_hydro_capacities: bool = False
     overwrite_powerplantmatching: bool = False
     overwrite_dac_costs_sievert: bool = False
+    overwrite_enspreso2: bool = False
     overwrite_when2heat: bool = False
 
 
