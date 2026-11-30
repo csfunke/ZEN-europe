@@ -77,10 +77,10 @@ class Nuclear(ConversionTechnology):
         """
         if self.settings.investment.use_extended_nuclear_lifetime:
             attr = self.lifetime.set_data(
-                default_value=70,
+                default_value=60,
                 source=AssumptionInformation(
                     description=(
-                        "The nuclear lifetime is extended to 70 years for the "
+                        "The nuclear lifetime is extended to 60 years for the "
                         "Reg4Fuels assumptions."
                     )
                 ),
@@ -91,17 +91,6 @@ class Nuclear(ConversionTechnology):
             )
             attr = lifetime_expectation.get_lifetime(self)
 
-        if self.settings.calibration.use_swiss_calibration:
-            df = pd.DataFrame({"node": ["CH"], "lifetime": 60}).set_index("node")
-            attr.set_data(
-                df = df,
-                source = AssumptionInformation(
-                    description=(
-                        "The nuclear lifetime in Switzerland is assumed to be"
-                        "only 60 years"
-                    )
-                )
-            )
         return attr
 
     def _set_construction_time(self) -> Attribute:
