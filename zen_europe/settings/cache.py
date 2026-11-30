@@ -113,7 +113,10 @@ CACHE_PROVIDERS = (
     CacheProvider(
         "jrc_idees",
         CacheArtifactKind.DERIVED_CACHE,
-        ("02-carrier/heat/jrc_idees/useful_thermal_energy_service.feather",),
+        (
+            "02-carrier/heat/jrc_idees/useful_thermal_energy_service.feather",
+            "02-carrier/transport/jrc_idees/passenger_car_vehicle_km.feather",
+        ),
     ),
     CacheProvider(
         "unece",
@@ -125,8 +128,7 @@ CACHE_PROVIDERS = (
         CacheArtifactKind.DOWNLOADED_SOURCE,
         (
             "03-technology/climate_data/pecd4_2_fv1_*_raw.zip",
-            "03-technology/climate_data/onshore_wind_weights.csv",
-            "03-technology/climate_data/offshore_wind_weights.csv",
+            "03-technology/climate_data/*_wind_weights.csv",
         ),
     ),
     CacheProvider(
@@ -156,6 +158,16 @@ CACHE_PROVIDERS = (
         "pecd_hydro_capacities",
         CacheArtifactKind.DOWNLOADED_SOURCE,
         ("03-technology/capacity_existing/PECD-hydro-capacities.csv",),
+    ),
+    CacheProvider(
+        "enspreso2",
+        CacheArtifactKind.DOWNLOADED_SOURCE,
+        (
+            "03-technology/potential_capacity_renewables/"
+            "enspreso2_offshore_wind_eez_data.dbf",
+            "03-technology/potential_capacity_renewables/"
+            "enspreso2_onshore_wind_nuts.gpkg",
+        ),
     ),
     CacheProvider(
         "powerplantmatching",
