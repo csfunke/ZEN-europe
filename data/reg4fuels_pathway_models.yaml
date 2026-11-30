@@ -1,31 +1,24 @@
 models:
-  Reg4Fuels_Pathway_V20:
+  Reg4Fuels_V27:
     settings:
       scenario:
         sensitivity_reg4fuels: true
-        sensitivity_operations: false
-        sensitivity_transport_limits: true
-  # Reg4Fuels_V20_pathway:
-  #   system:
-  #       aggregated_time_steps_per_year: 100
+  # Reg4Fuels_V24_time_matching_annual:
   #   settings:
-  #     time:
-  #       reference_year: 2030
-  #       last_year: 2050
-  #       interval_between_years: 5
-  #     investment:
-  #       use_diffusion_rates: true
-  #     scenario:
-  #       sensitivity_reg4fuels: true
-  #       sensitivity_operations: false
-  #       sensitivity_transport_limits: false
-  # Reg4Fuels_V20_independence:
+  #     calibration:
+  #       use_renewable_credits: true
+  #     structure:
+  #       set_carriers:
+  #         - renewable_energy_credit
+  #       set_storage_technologies:
+  #         - renewable_energy_credit_storage
+
+  # Reg4Fuels_V24_time_matching_exact:
   #   settings:
-  #     time:
-  #       reference_year: 2050
-  #       last_year: 2050
-  #       interval_between_years: 5
-  #     scenario:
-  #       sensitivity_reg4fuels: true
-  #       sensitivity_operations: false
-  #       sensitivity_transport_limits: true
+  #     calibration:
+  #       use_renewable_credits: true
+  #     structure:
+  #       set_carriers:
+  #         - renewable_energy_credit
+
+

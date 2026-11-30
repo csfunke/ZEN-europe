@@ -4,7 +4,7 @@ source_path: "C:/Users/funkec/Documents/GITHUB/01_ZEN_universe/04_ZEN_europe-reg
 # all settings in the system file with the exception of technology lists and
 # set_nodes. settings that are not listed keep ZEN-garden's defaults.
 system:
-  use_rolling_horizon: false
+  use_rolling_horizon: true
   aggregated_time_steps_per_year: 100
   conduct_time_series_aggregation: true
 # dataset-specific, type-checked settings (see zen_europe/settings/).
@@ -16,10 +16,11 @@ settings:
   output:
     path: C:\Users\funkec\Documents\GITHUB\02_Projects\20_Reg4uels\Models_Reg4Fuels
   time:
-    reference_year: 2025
+    reference_year: 2030
     last_year: 2050
-    interval_between_years: 5
-    year_time_series: 2019
+    interval_between_years: 10
+    time_series_year: 2019
+    #capacity_existing_base_year: 2025
   calibration:
     use_swiss_calibration: true
   availability:
@@ -34,7 +35,7 @@ settings:
     use_carbon_annual_limit: true
   investment:
     use_diffusion_rates: false
-    use_inf_spillover_rate: false
+    use_inf_spillover_rate: true
     account_for_offshore_transport: true
     use_nuclear_phase_out: false
     cap_nuclear_capacity_to_past_investments: false
@@ -43,10 +44,6 @@ settings:
   max_load:
     use_seasonal_nuclear_max_load: false
     use_nuclear_min_full_load_hours: true
-  scenario:
-    sensitivity_reg4fuels: true
-    sensitivity_operations: false
-    sensitivity_transport_limits: true
 
 # settings that go into the energy_system folder
 energy_system:
