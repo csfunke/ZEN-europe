@@ -29,6 +29,9 @@ class Constants:
     TOE_PER_MWH: float = 0.0859845
     """IEA definition: 1 toe = 41.868 GJ = 11.63 MWh, so 1 MWh = 0.0859845 toe."""
 
+    KM_PER_MILE: float = 1.609344
+    """International mile, 1 mile = 1609.344 m."""
+
     BARREL_PER_TON: float = 7.46
     """Conversion factor from tons of crude oil to barrels."""
 

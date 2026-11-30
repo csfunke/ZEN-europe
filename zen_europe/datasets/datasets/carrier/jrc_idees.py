@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import zipfile
+from functools import cached_property
 from io import BytesIO
 from typing import TYPE_CHECKING, ClassVar
 
@@ -63,6 +64,7 @@ _JRC_IDEES_TES_ROWS = {
     "Water heating": "water_heating",
     "Hot water": "water_heating",
 }
+_JRC_IDEES_VEHICLE_KM_HEADER = "Vehicle-km driven (mio km)"
 _KTOE2GWH = 1 / Constants.TOE_PER_MWH  # ktoe (useful energy) -> GWh
 
 
@@ -189,6 +191,55 @@ class JRCIDEES(Dataset[pd.DataFrame]):
         data["category"] = data["category"].map(_JRC_IDEES_TES_ROWS)
         return data.set_index("category")[year_cols] * _KTOE2GWH
 
+    @cached_property
+    def _passenger_car_vehicle_km(self) -> pd.DataFrame:
+        """Return cached passenger-car vehicle-km by EU27 country and year."""
+        if self.source_path is None:
+            raise ValueError("source_path must be set to cache JRC-IDEES data.")
+        cache_path = (
+            self.source_path
+            / "02-carrier"
+            / "transport"
+            / "jrc_idees"
+            / "passenger_car_vehicle_km.feather"
+        )
+        if cache_path.exists() and not get_active_cache_settings().overwrite_jrc_idees:
+            logger.info("Loading cached JRC-IDEES passenger car vehicle-km")
+            data = pd.read_feather(cache_path).set_index("node")
+            data.columns = data.columns.astype(int)
+            return data
+
+        logger.info("Downloading JRC-IDEES transport data (this may take a while)...")
+        data = pd.DataFrame(
+            {
+                country: self._download_passenger_car_vehicle_km(country)
+                for country in _JRC_IDEES_COUNTRIES
+            }
+        ).T
+        data.index.name = "node"
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        reset = data.reset_index()
+        reset.columns = reset.columns.astype(str)
+        reset.to_feather(cache_path)
+        return data
+
+    def _download_passenger_car_vehicle_km(self, country: str) -> pd.Series:
+        """Download passenger-car vehicle-km for one JRC-IDEES country."""
+        zip_url = f"{_JRC_IDEES_BASE_URL}JRC-IDEES-2023_{country}.zip"
+        response = requests.get(zip_url)
+        response.raise_for_status()
+        with zipfile.ZipFile(BytesIO(response.content)) as archive:
+            with archive.open(f"JRC-IDEES-2023_Transport_{country}.xlsx") as file:
+                sheet = pd.read_excel(file, sheet_name="TrRoad_act", header=None)
+
+        data = sheet.iloc[:, 1:25]
+        data.columns = pd.Index(range(2000, 2024))
+        data.index = sheet[0]
+        labels = list(data.index)
+        start = labels.index(_JRC_IDEES_VEHICLE_KM_HEADER)
+        row = labels.index("Passenger cars", start)
+        return data.iloc[row].astype(float)
+
     # -------- methods ------------------------
     def get_demand(self, element: Element) -> pd.Series:
         """
@@ -213,3 +264,13 @@ class JRCIDEES(Dataset[pd.DataFrame]):
         )
         data = data.loc[common_countries, year]
         return data
+
+    def get_passenger_car_vehicle_km(self, year: int) -> pd.Series:
+        """Return passenger-car vehicle-km (million km) per EU27 country."""
+        require_acceptable_year(
+            year,
+            dataset_name=self.name,
+            setting_name="time_series_year",
+            acceptable_years=self.ACCEPTABLE_YEARS,
+        )
+        return self._passenger_car_vehicle_km[year]
