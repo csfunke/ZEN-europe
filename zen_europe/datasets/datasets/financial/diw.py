@@ -23,7 +23,8 @@ _COST_TECHS: dict[str, str] = {
     "photovoltaics": "PVUtility",
     "rooftop_photovoltaics": "PVRooftop[residential]",
     "rooftop_photovoltaics_com": "PVRooftop[commercial]",
-    "run-of-river_hydro": "Hydro[small]",
+    # DIW only distinguishes small and large hydro; large already represents
+    # reservoir hydro, so small hydro is not used as a run-of-river proxy.
     "reservoir_hydro": "Hydro[large]",
     "natural_gas_turbine": "GasPowerPlant(CCGT)",
     "natural_gas_turbine_CCS": "GasPowerPlant(CCGT)+CCTS",

@@ -105,11 +105,8 @@ _TECHS: dict[str, tuple[str, str, str | None]] = {
         "Fluidized bed combustion",
         None,
     ),
-    "oil_plant": (
-        "Fuel oil fired power plants",
-        "Integrated gasification combined cycle",
-        None,
-    ),
+    # Use the fuel-oil steam turbine rather than the much more expensive IGCC.
+    "oil_plant": ("Fuel oil fired power plants", "Steam turbine", None),
     "fuel_cell": ("Fuel cells", "Hydrogen fuel cell power plant", None),
 }
 

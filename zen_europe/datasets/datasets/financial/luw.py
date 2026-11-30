@@ -38,7 +38,7 @@ _TECHS: dict[str, str] = {
     "biomass_plant": "Biomass PP",
     "waste_plant": "MSW incinerator",
     "heat_pump": "Local Heat Pump",
-    "electrode_boiler": "Local Electric Heating",
+    # LUW reports a local resistance heater, not an industrial electric boiler.
     "natural_gas_boiler": "Local NG Heating",
     "oil_boiler": "Local Oil Heating",
     "biomass_boiler": "Local Biomass Heating",

@@ -46,3 +46,18 @@ def test_euref_efficiency_follows_reported_years() -> None:
 
     assert list(efficiency.index) == [2020, 2030, 2040, 2050]
     assert efficiency[2030] > efficiency[2020]
+
+
+@pytest.mark.skipif(
+    not (COST_PATH / "euref").exists(), reason="the EUREF cost data is not available"
+)
+@pytest.mark.parametrize(
+    "technology", ["rooftop_photovoltaics", "rooftop_photovoltaics_com"]
+)
+def test_euref_rooftop_photovoltaics_has_every_scenario(technology: str) -> None:
+    """Map rooftop PV resource areas to all three cost scenarios."""
+    capex = _select(EUREF(RAW_DATA_PATH).get_costs(), technology, "capex")
+
+    by_scenario = capex["value"].groupby(level="scenario").mean()
+    assert set(by_scenario.index) == {"min", "ref", "max"}
+    assert by_scenario["min"] < by_scenario["ref"] < by_scenario["max"]
