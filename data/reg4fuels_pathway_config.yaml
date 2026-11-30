@@ -16,9 +16,9 @@ settings:
   output:
     path: C:\Users\funkec\Documents\GITHUB\02_Projects\20_Reg4uels\Models_Reg4Fuels
   time:
-    reference_year: 2030
+    reference_year: 2025
     last_year: 2050
-    interval_between_years: 10
+    interval_between_years: 5
     time_series_year: 2019
     #capacity_existing_base_year: 2025
   calibration:
@@ -34,7 +34,7 @@ settings:
     use_carbon_budget: false
     use_carbon_annual_limit: true
   investment:
-    use_diffusion_rates: false
+    use_diffusion_rates: true
     use_inf_spillover_rate: true
     account_for_offshore_transport: true
     use_nuclear_phase_out: false
