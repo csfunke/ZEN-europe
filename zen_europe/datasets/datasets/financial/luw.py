@@ -60,6 +60,9 @@ _VARIABLES: dict[str, str] = {
     "vopex": "Opex var",
 }
 _MONEY_YEAR_SRC = 2020
+# The source labels methanation vopex as €/MWh_SNG, but the value is given in
+# €/kWh like every other LUW vopex.
+_MISLABELED_KWH_UNITS: frozenset[str] = frozenset({"€/MWh_{SNG}"})
 
 
 def _clean_unit(unit: str) -> str:
@@ -78,18 +81,16 @@ def _convert_to_schema_unit(unit_src: str, variable: str) -> float:
 
     LUW reports capex/fopex on a `€/kW*` basis (electric-, H2-, SNG- or
     liquid-fuel-equivalent kW, all treated as generically "kW" here, matching
-    the legacy script's simplification) and vopex on a `€/kWh*` (or, for SNG,
-    already `€/MWh`) basis.
+    the legacy script's simplification) and vopex on a `€/kWh*` basis. The one
+    mislabeled methanation unit is listed in `_MISLABELED_KWH_UNITS`.
     """
     if variable in ("capex", "fopex"):
         if "kW" in unit_src and "kWh" not in unit_src:
             return 1.0
         raise ValueError(f"Unexpected LUW {variable} unit '{unit_src}'")
     if variable == "vopex":
-        if "kWh" in unit_src:
+        if "kWh" in unit_src or unit_src in _MISLABELED_KWH_UNITS:
             return 1000.0  # Euro/kWh -> Euro/MWh
-        if "MWh" in unit_src:
-            return 1.0
         raise ValueError(f"Unexpected LUW vopex unit '{unit_src}'")
     raise ValueError(f"Unexpected LUW variable '{variable}'")
 
