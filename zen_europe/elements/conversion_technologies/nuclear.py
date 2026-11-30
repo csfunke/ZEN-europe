@@ -244,7 +244,7 @@ class Nuclear(ConversionTechnology):
         """
         potencia_db = Potencia(source_path=self.source_path)
         attr = potencia_db.get_max_load(self)
-        if self.settings.max_load.use_seasonal_nuclear_max_load:
+        if self.settings.operation.use_seasonal_nuclear_max_load:
             nuclear_max_load = NuclearMaxLoad(
                 settings=self.settings,
                 set_nodes=self.model.config.system.set_nodes,
@@ -252,7 +252,7 @@ class Nuclear(ConversionTechnology):
             )
             nodal_ml_df, total_ml_df = nuclear_max_load.get_max_load(self)
             data: pd.DataFrame | pd.Series
-            if self.settings.max_load.use_nodal_nuclear_max_load:
+            if self.settings.operation.use_nodal_nuclear_max_load:
                 data = nodal_ml_df
             else:
                 data = total_ml_df
@@ -296,7 +296,7 @@ class Nuclear(ConversionTechnology):
 
     def _set_min_full_load_hours_fraction(self) -> Attribute:
         """Set the Reg4Fuels minimum nuclear utilization assumption."""
-        if not self.settings.max_load.use_nuclear_min_full_load_hours:
+        if not self.settings.operation.use_nuclear_min_full_load_hours:
             return self.min_full_load_hours_fraction
 
         max_load = self.max_load.df

@@ -153,7 +153,7 @@ all fields with their type and default value:
    * - ``data_source``
      - Choice between alternative data sources, for example the power line
        candidates or plant-level hydro capacities.
-   * - ``max_load``
+   * - ``operation``
      - Seasonal and nodal availability of nuclear plants.
    * - ``scenario``
      - Scenarios that are added to the dataset (see Tutorial 6).

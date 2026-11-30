@@ -40,7 +40,7 @@ settings:
     cap_nuclear_capacity_to_past_investments: false
     use_current_nuclear_policies: true
     use_extended_nuclear_lifetime: true
-  max_load:
+  operation:
     use_seasonal_nuclear_max_load: false
     use_nuclear_min_full_load_hours: true
 

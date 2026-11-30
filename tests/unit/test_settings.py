@@ -24,6 +24,15 @@ def test_settings_override_from_dict() -> None:
     assert settings.time.interval_between_years == 5
 
 
+def test_operation_settings_override_from_dict() -> None:
+    """Register nuclear operating controls under the operation category."""
+    settings = Settings.model_validate(
+        {"operation": {"use_seasonal_nuclear_max_load": False}}
+    )
+
+    assert not settings.operation.use_seasonal_nuclear_max_load
+
+
 def test_settings_rejects_wrong_type() -> None:
     with pytest.raises(ValidationError):
         Settings.model_validate({"time": {"interval_between_years": "five"}})
