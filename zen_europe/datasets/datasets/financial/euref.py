@@ -70,9 +70,11 @@ _TECHS: dict[tuple[str, str | None], str] = {
     ("reservoir_hydro", None): "Lakes",
 }
 _SCENARIOS = ("min", "ref", "max")
-# column-block order in the source sheet: (our variable name, dict-column-index)
+# Column-block order in the source sheet. Costs and efficiency have yearly columns;
+# lifetime has a single value.
 _COST_VARIABLE_SEGMENTS = {0: "capex", 1: "fopex", 2: "vopex"}
-_TECH_VARIABLE_SEGMENTS = {3: "efficiency", 5: "lifetime"}
+_YEARLY_SEGMENTS = {**_COST_VARIABLE_SEGMENTS, 3: "efficiency"}
+_CONSTANT_SEGMENTS = {5: "lifetime"}
 _MONEY_YEAR_SRC = 2020
 
 
@@ -132,17 +134,20 @@ class EUREF(Dataset[pd.DataFrame]):
             )
             unit_src = cast(str, raw.iloc[0, segment_start])
 
-            if segment_idx in _COST_VARIABLE_SEGMENTS:
-                variable = _COST_VARIABLE_SEGMENTS[segment_idx]
+            if segment_idx in _YEARLY_SEGMENTS:
+                variable = _YEARLY_SEGMENTS[segment_idx]
                 years = [int(y) for y in raw.iloc[1, segment_start:segment_end]]
                 block = raw.iloc[2:, segment_start:segment_end].reset_index(drop=True)
                 block.index = techs
-                multiplier = _convert_unit(unit_src, variable)
-                schema_unit = {
-                    "capex": "Euro/kW",
-                    "fopex": "Euro/kW",
-                    "vopex": "Euro/MWh",
-                }[variable]
+                if variable == "efficiency":
+                    multiplier, schema_unit = 1.0, "-"
+                else:
+                    multiplier = _convert_unit(unit_src, variable)
+                    schema_unit = {
+                        "capex": "Euro/kW",
+                        "fopex": "Euro/kW",
+                        "vopex": "Euro/MWh",
+                    }[variable]
                 for tech_row, values in block.iterrows():
                     for year, value_src in zip(years, values, strict=True):
                         value_src = pd.to_numeric(value_src, errors="coerce")
@@ -158,12 +163,10 @@ class EUREF(Dataset[pd.DataFrame]):
                                 float(value_src),
                             )
                         )
-            elif segment_idx in _TECH_VARIABLE_SEGMENTS:
-                variable = _TECH_VARIABLE_SEGMENTS[segment_idx]
-                # efficiency/lifetime have a single value per technology (no year
-                # breakdown)
+            elif segment_idx in _CONSTANT_SEGMENTS:
+                variable = _CONSTANT_SEGMENTS[segment_idx]
                 values = raw.iloc[2:, segment_start].reset_index(drop=True)
-                schema_unit = "-" if variable == "efficiency" else "1"
+                schema_unit = "1"
                 for tech_row, value_src in zip(techs, values, strict=True):
                     value_src = pd.to_numeric(value_src, errors="coerce")
                     if pd.isna(value_src):
@@ -200,10 +203,15 @@ class EUREF(Dataset[pd.DataFrame]):
                 euref_tech = _lookup_euref_technology(technology, scenario)
                 if euref_tech is None:
                     continue
-                for variable in ("capex", "fopex", "vopex"):
+                for variable in _YEARLY_SEGMENTS.values():
                     entries = by_euref_tech.get((euref_tech, variable))
                     if not entries:
                         continue
+                    money_year = (
+                        _MONEY_YEAR_SRC
+                        if variable in _COST_VARIABLE_SEGMENTS.values()
+                        else None
+                    )
                     for year, value, unit, value_src in entries:
                         out_rows.append(
                             (
@@ -214,12 +222,12 @@ class EUREF(Dataset[pd.DataFrame]):
                                 year,
                                 value,
                                 unit,
-                                _MONEY_YEAR_SRC,
+                                money_year,
                                 value_src,
                                 unit,
                             )
                         )
-                for variable in ("efficiency", "lifetime"):
+                for variable in _CONSTANT_SEGMENTS.values():
                     entries = by_euref_tech.get((euref_tech, variable))
                     if not entries:
                         continue

@@ -7,6 +7,7 @@ from typing import cast
 import pandas as pd
 import pytest
 
+from zen_europe.datasets.datasets.financial.euref import EUREF
 from zen_europe.datasets.datasets.financial.luw import LUW
 
 from .conftest import RAW_DATA_PATH
@@ -31,3 +32,17 @@ def test_luw_methanation_vopex_is_converted_from_euro_per_kwh() -> None:
 
     assert (vopex["unit"] == "Euro/MWh").all()
     assert (vopex["value"] == 1000 * vopex["value_src"]).all()
+
+
+@pytest.mark.skipif(
+    not (COST_PATH / "euref").exists(), reason="the EUREF cost data is not available"
+)
+def test_euref_efficiency_follows_reported_years() -> None:
+    """Preserve EUREF's reported efficiency improvements through 2050."""
+    rows = _select(
+        EUREF(RAW_DATA_PATH).get_costs(), "natural_gas_boiler_DH", "efficiency"
+    )
+    efficiency = cast(pd.Series, rows.xs("ref", level="scenario")["value"])
+
+    assert list(efficiency.index) == [2020, 2030, 2040, 2050]
+    assert efficiency[2030] > efficiency[2020]
