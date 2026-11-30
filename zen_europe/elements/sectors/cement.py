@@ -15,6 +15,12 @@ from zen_europe.elements.retrofitting_technologies.coal_to_cement_fuel import (
 from zen_europe.elements.retrofitting_technologies.hydrogen_to_cement_fuel import (
     HydrogenToCementFuel,
 )
+from zen_europe.elements.retrofitting_technologies.natural_gas_to_cement_fuel import (
+    NaturalGasToCementFuel,
+)
+from zen_europe.elements.retrofitting_technologies.oil_to_cement_fuel import (
+    OilToCementFuel,
+)
 from zen_europe.elements.retrofitting_technologies.waste_to_cement_fuel import (
     WasteToCementFuel,
 )
@@ -34,6 +40,8 @@ class CementSector(Sector):
             WasteToCementFuel,
             BiomassToCementFuel,
             HydrogenToCementFuel,
+            OilToCementFuel,
+            NaturalGasToCementFuel,
             CementPostComb,
             Clinker,
             FuelForCement,

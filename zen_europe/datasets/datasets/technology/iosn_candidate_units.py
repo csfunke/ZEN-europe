@@ -41,6 +41,10 @@ class IoSNCandidateUnits(Dataset[pd.DataFrame]):
             author=["ENTSO-E"],
             publication="ENTSO-E",
             publication_year=2023,
+            url=(
+                "https://eepublicdownloads.blob.core.windows.net/"
+                "public-cdn-container/tyndp-documents/TYNDP2022/public/IoSN-IG.pdf"
+            ),
             note=(
                 "Appendix 2 of the final version of May 2023, investment "
                 "candidates (capacity increases) and cost assumptions, "

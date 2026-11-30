@@ -30,6 +30,11 @@ def instance_cache(method: F) -> F:
     return cast(F, wrapper)
 
 
+def class_attribute(element: Technology, name: str) -> Any:
+    """Return an attribute defined by a concrete technology class."""
+    return getattr(element, name)
+
+
 # maps the country names used in the raw source file to NUTS0 node codes,
 def convert_country_names(series: pd.Series) -> pd.Series:
     """this method converts a series of country names into the node names used here."""

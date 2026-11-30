@@ -23,6 +23,9 @@ class Constants:
     GJ_PER_MWH: float = 3.6
     """1 MWh = 3.6 GJ, from the definition 1 Wh = 3600 J."""
 
+    GJ_PER_GWH: float = 1000 * GJ_PER_MWH
+    """1 GWh = 3600 GJ."""
+
     TOE_PER_MWH: float = 0.0859845
     """IEA definition: 1 toe = 41.868 GJ = 11.63 MWh, so 1 MWh = 0.0859845 toe."""
 
