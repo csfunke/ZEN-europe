@@ -129,6 +129,17 @@ class OilToCementFuel(RetrofittingTechnology):
         """
         if not self.settings.investment.use_diffusion_rates:
             return self.max_diffusion_rate
+        if self.settings.calibration.use_infinite_fossil_cement_fuel_diffusion_rate:
+            return self.max_diffusion_rate.set_data(
+                default_value=float("inf"),
+                unit="1",
+                source=AssumptionInformation(
+                    description=(
+                        "The oil-to-cement-fuel retrofit is assumed not to be "
+                        "constrained by a maximum diffusion rate for calibration."
+                    )
+                ),
+            )
         return TechnologyDiffusionMannhardt(self.source_path).get_max_diffusion_rate(
             self
         )
