@@ -49,6 +49,17 @@ def test_gas_sector_has_no_required_sectors() -> None:
     assert GasSector.required_sectors == []
 
 
+def test_cement_sector_uses_renamed_elements() -> None:
+    """The cement sector exposes the renamed carrier and production technology."""
+    from zen_europe.elements.sectors.cement import CementSector
+
+    element_names = {element.name for element in CementSector().elements}
+    assert "cement_fuel" in element_names
+    assert "cement_production" in element_names
+    assert "fuel_for_cement" not in element_names
+    assert "cement_kiln" not in element_names
+
+
 def test_every_registered_technology_and_carrier_belongs_to_a_sector() -> None:
     """Every ZEN-europe carrier/technology is covered by at least one sector.
 

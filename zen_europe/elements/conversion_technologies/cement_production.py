@@ -13,14 +13,11 @@ if TYPE_CHECKING:
 
 from zen_creator import AssumptionInformation, Attribute, ConversionTechnology
 
-from zen_europe.datasets.dataset_collections.clinker_data import ClinkerData
 
+class CementProduction(ConversionTechnology):
+    """Class containing all data and assumptions for cement production."""
 
-class CementKiln(ConversionTechnology):
-    """Class containing all data and assumptions for cement kilns (clinker
-    production)."""
-
-    name: str = "cement_kiln"
+    name: str = "cement_production"
 
     def __init__(self, model: Model, power_unit: str = "tproduct/h"):
         super().__init__(model=model, power_unit=power_unit)
@@ -29,7 +26,7 @@ class CementKiln(ConversionTechnology):
 
     def _set_reference_carrier(self) -> Attribute:
         """
-        Sets the reference carrier of cement kilns to clinker.
+        Sets the reference carrier of cement production to clinker.
         """
         return Attribute(
             name="reference_carrier", default_value=["clinker"], element=self
@@ -37,18 +34,18 @@ class CementKiln(ConversionTechnology):
 
     def _set_input_carrier(self) -> Attribute:
         """
-        Sets the input carrier of cement kilns to fuel for cement and
+        Sets the input carrier of cement production to cement fuel and
         electricity.
         """
         return Attribute(
             name="input_carrier",
-            default_value=["fuel_for_cement", "electricity"],
+            default_value=["cement_fuel", "electricity"],
             element=self,
         )
 
     def _set_output_carrier(self) -> Attribute:
         """
-        Set the output carrier of cement kilns to clinker.
+        Set the output carrier of cement production to clinker.
         """
         return Attribute(name="output_carrier", default_value=["clinker"], element=self)
 
@@ -93,7 +90,7 @@ class CementKiln(ConversionTechnology):
 
         """
         clinker_demand_dataset = ClinkerData(source_path=self.source_path)
-        return clinker_demand_dataset.get_conversion_factor_cement_kiln(self)
+        return clinker_demand_dataset.get_conversion_factor_cement_production(self)
 
     def _set_carbon_intensity_technology(self) -> Attribute:
         """

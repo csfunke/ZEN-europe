@@ -19,7 +19,7 @@ class NaturalGasToCementFuel(RetrofittingTechnology):
     cement-kiln fuel supply (natural gas to cement fuel)."""
 
     name: str = "natural_gas_to_cement_fuel"
-    base_technology_name: str = "cement_kiln"
+    base_technology_name: str = "cement_production"
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -30,7 +30,7 @@ class NaturalGasToCementFuel(RetrofittingTechnology):
         cement.
         """
         return Attribute(
-            "reference_carrier", default_value=["fuel_for_cement"], element=self
+            "reference_carrier", default_value=["cement_fuel"], element=self
         )
 
     def _set_input_carrier(self) -> Attribute:
@@ -43,9 +43,7 @@ class NaturalGasToCementFuel(RetrofittingTechnology):
         """
         Set the output carrier of natural gas to cement fuel to cement fuel.
         """
-        return Attribute(
-            "output_carrier", default_value=["fuel_for_cement"], element=self
-        )
+        return Attribute("output_carrier", default_value=["cement_fuel"], element=self)
 
     def _set_retrofit_reference_carrier(self) -> Attribute:
         """
@@ -54,7 +52,7 @@ class NaturalGasToCementFuel(RetrofittingTechnology):
         """
         return Attribute(
             "retrofit_reference_carrier",
-            default_value=["fuel_for_cement"],
+            default_value=["cement_fuel"],
             element=self,
         )
 

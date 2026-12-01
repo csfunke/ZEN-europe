@@ -7,7 +7,7 @@ from .biomass_boiler_DH import BiomassBoilerDH
 from .biomass_plant import BiomassPlant
 from .biomethane_conversion import BiomethaneConversion
 from .carbon_storage import CarbonStorage
-from .cement_kiln import CementKiln
+from .cement_production import CementProduction
 from .DAC import DAC
 from .diesel_ICE_ship import DieselICEShip
 from .district_heating_grid import DistrictHeatingGrid
@@ -106,7 +106,7 @@ __all__ = [
     "OlefinFromMethanol",
     "OlefinFromNaphtha",
     "HaberBosch",
-    "CementKiln",
+    "CementProduction",
     "BF_BOF",
     "H2_DRI",
     "NG_DRI",

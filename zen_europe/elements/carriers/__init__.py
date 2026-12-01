@@ -2,12 +2,12 @@ from .ammonia import Ammonia
 from .biomass import Biomass
 from .biomethane import Biomethane
 from .carbon import Carbon
+from .cement_fuel import CementFuel
 from .clinker import Clinker
 from .crude_oil import CrudeOil
 from .diesel import Diesel
 from .district_heat import DistrictHeat
 from .electricity import Electricity
-from .fuel_for_cement import FuelForCement
 from .gasoline import Gasoline
 from .hard_coal import HardCoal
 from .heat import Heat
@@ -61,7 +61,7 @@ __all__ = [
     "PassengerMileage",
     "TruckMileage",
     "CrudeOil",
-    "FuelForCement",
+    "CementFuel",
     "Uranium",
     "RenewableEnergyCredit",
 ]

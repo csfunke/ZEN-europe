@@ -1313,7 +1313,7 @@ class DEA(Dataset[pd.DataFrame]):
         """
         return [
             {"electricity": {"default_value": 0.025, "unit": "GWh/kilotCO2"}},
-            {"fuel_for_cement": {"default_value": 0.833, "unit": "GWh/kilotCO2"}},
+            {"cement_fuel": {"default_value": 0.833, "unit": "GWh/kilotCO2"}},
             {"district_heat": {"default_value": 1.65, "unit": "GWh/kilotCO2"}},
         ]
 

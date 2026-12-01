@@ -117,7 +117,7 @@ class ClinkerData(DatasetCollection):
             unit="tproduct/h",
         )
 
-    def get_conversion_factor_cement_kiln(
+    def get_conversion_factor_cement_production(
         self, element: ConversionTechnology
     ) -> Attribute:
         """
@@ -144,7 +144,7 @@ class ClinkerData(DatasetCollection):
                 }
             },
             {
-                "fuel_for_cement": {
+                "cement_fuel": {
                     "default_value": (
                         fuel_consumption_kiln / (Constants.GJ_PER_MWH * 1000)
                     ),

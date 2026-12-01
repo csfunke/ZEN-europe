@@ -19,7 +19,7 @@ class WasteToCementFuel(RetrofittingTechnology):
     fuel supply (waste to fuel for cement)."""
 
     name: str = "waste_to_cement_fuel"
-    base_technology_name: str = "cement_kiln"
+    base_technology_name: str = "cement_production"
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -31,7 +31,7 @@ class WasteToCementFuel(RetrofittingTechnology):
         Sets the reference carrier of waste to cement fuel to fuel for cement.
         """
         return Attribute(
-            name="reference_carrier", default_value=["fuel_for_cement"], element=self
+            name="reference_carrier", default_value=["cement_fuel"], element=self
         )
 
     def _set_input_carrier(self) -> Attribute:
@@ -45,7 +45,7 @@ class WasteToCementFuel(RetrofittingTechnology):
         Set the output carrier of waste to cement fuel to fuel for cement.
         """
         return Attribute(
-            name="output_carrier", default_value=["fuel_for_cement"], element=self
+            name="output_carrier", default_value=["cement_fuel"], element=self
         )
 
     def _set_retrofit_reference_carrier(self) -> Attribute:
@@ -55,7 +55,7 @@ class WasteToCementFuel(RetrofittingTechnology):
         """
         return Attribute(
             name="retrofit_reference_carrier",
-            default_value=["fuel_for_cement"],
+            default_value=["cement_fuel"],
             element=self,
         )
 
@@ -69,10 +69,10 @@ class WasteToCementFuel(RetrofittingTechnology):
         cement kiln operation.
         """
         attr = self.lifetime
-        cement_kiln = self.model.conversion_technologies["cement_kiln"]
+        cement_production = self.model.conversion_technologies["cement_production"]
         attr.set_data(
-            default_value=cement_kiln.lifetime.default_value,
-            unit=cement_kiln.lifetime.unit,
+            default_value=cement_production.lifetime.default_value,
+            unit=cement_production.lifetime.unit,
             source=AssumptionInformation(
                 description=(
                     "The lifetime of waste to cement fuel is assumed to be the same "

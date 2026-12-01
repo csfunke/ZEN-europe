@@ -30,7 +30,7 @@ class CementPostComb(RetrofittingTechnology):
     retrofitted with post-combustion carbon capture (CCS)."""
 
     name: str = "cement_post_comb"
-    base_technology_name: str = "cement_kiln"
+    base_technology_name: str = "cement_production"
 
     def __init__(self, model: Model, power_unit: str = "tCO2/h"):
         super().__init__(model=model, power_unit=power_unit)
@@ -53,7 +53,7 @@ class CementPostComb(RetrofittingTechnology):
         """
         return Attribute(
             name="input_carrier",
-            default_value=["fuel_for_cement", "electricity"],
+            default_value=["cement_fuel", "electricity"],
             element=self,
         )
 
@@ -134,7 +134,7 @@ class CementPostComb(RetrofittingTechnology):
         post-combustion capture.
 
         `take_delta_cost_from_base_tech` is `False` for this technology
-        (the base `cement_kiln` technology has no cost-database coverage of
+        (the base `cement_production` technology has no cost-database coverage of
         its own), so the cost-database value is used directly (absolute
         cost), matching the legacy pipeline.
 
