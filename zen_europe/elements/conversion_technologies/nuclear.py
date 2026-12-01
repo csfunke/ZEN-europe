@@ -204,7 +204,18 @@ class Nuclear(ConversionTechnology):
         attr = self.capacity_limit
         if self.settings.investment.use_current_nuclear_policies:
             policies = WorldNuclearPolicies(self.source_path)
-            return policies.get_capacity_limit(self)
+            attr = policies.get_capacity_limit(self)
+            df = attr.df
+            if df is None:
+                raise ValueError("Nuclear policy capacity limits contain no data.")
+            df = df.copy()
+            df["CH"] = 0
+            return attr.set_data(
+                df=df,
+                source=AssumptionInformation(
+                    description="Assuming no new nuclear power in Switzerland"
+                ),
+            )
         elif self.settings.investment.use_nuclear_phase_out:
             attr.set_data(
                 default_value=0,

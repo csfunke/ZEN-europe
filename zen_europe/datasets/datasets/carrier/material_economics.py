@@ -50,6 +50,14 @@ class MaterialEconomics(Dataset[dict[str, pd.DataFrame]]):
         return data
 
     # -------- methods ------------------------
+    def get_reference_clinker_carbon_intensity(self) -> float:
+        """Return the reference clinker process emissions in tCO2/t product."""
+        return self._CARBON_INTENSITY_CEMENT_KILN
+
+    def get_reference_kiln_fuel_intensity(self) -> float:
+        """Return the reference cement-kiln fuel use in GJ/t product."""
+        return self.get_fuel_consumption_cement_kiln()
+
     def get_secondary_steel_ratios(self) -> tuple[float, float]:
         """
         Get the secondary steel ratios.
@@ -82,7 +90,7 @@ class MaterialEconomics(Dataset[dict[str, pd.DataFrame]]):
         """
         attr = element.carbon_intensity_technology
         attr.set_data(
-            default_value=self._CARBON_INTENSITY_CEMENT_KILN,
+            default_value=self.get_reference_clinker_carbon_intensity(),
             unit="ton/tproduct",
             source=SourceInformation(
                 description=(
