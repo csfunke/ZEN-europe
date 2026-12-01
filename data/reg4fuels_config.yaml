@@ -22,6 +22,7 @@ settings:
     time_series_year: 2019
   calibration:
     use_swiss_calibration: true
+    use_infinite_fossil_cement_fuel_diffusion_rate: true
   availability:
     allow_all_demand_shedding: true
     allow_hydrogen_imports: true
