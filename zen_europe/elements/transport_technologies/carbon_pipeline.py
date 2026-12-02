@@ -13,6 +13,7 @@ from zen_europe.datasets.datasets.technology.dea_carbon_transport import (
 from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt import (
     TechnologyDiffusionMannhardt,
 )
+from zen_europe.reg4fuels import ABUNDANT_SUBSTITUTES_SCENARIOS
 from zen_europe.utils.constants import Constants
 
 if TYPE_CHECKING:
@@ -88,7 +89,7 @@ class CarbonPipeline(TransportTechnology):
     #     return transport_costs.get_opex_specific_fixed_per_distance(self)
 
     def _set_capacity_existing(self) -> Attribute:
-        """Add the planned Switzerland-Germany carbon-pipeline scenario."""
+        """Add the planned Switzerland-Germany carbon pipeline to scenarios."""
         attr = self.capacity_existing
         if not self.settings.investment.use_existing_capacities:
             return attr.set_data(
@@ -121,14 +122,21 @@ class CarbonPipeline(TransportTechnology):
             unit="tCO2/h",
             source=AssumptionInformation(
                 description=(
-                    "The carbon_pipeline scenario assumes a carbon pipeline "
-                    "between Switzerland and Germany with 1 ktCO2/h of "
-                    "capacity in both directions from construction year 2041."
+                    "The carbon_pipeline and abundant-substitutes scenarios "
+                    "assume a carbon pipeline between Switzerland and Germany "
+                    "with 1 ktCO2/h of capacity in both directions from "
+                    "construction year 2041."
                 ),
             ),
         )
         attr.add_scenarios(
-            [Scenario("carbon_pipeline", df=capacity, suffix="scenario")]
+            [
+                Scenario(name, df=capacity, suffix="scenario")
+                for name in (
+                    "carbon_pipeline",
+                    *ABUNDANT_SUBSTITUTES_SCENARIOS,
+                )
+            ]
         )
         return attr
 
