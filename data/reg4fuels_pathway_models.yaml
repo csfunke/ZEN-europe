@@ -1,8 +1,9 @@
 models:
-  Reg4Fuels_V30:
+  Reg4Fuels_V31:
     settings:
       scenario:
         sensitivity_reg4fuels: true
+        sensitivity_reg4fuels_expensive: false
   # Reg4Fuels_V24_time_matching_annual:
   #   settings:
   #     calibration:

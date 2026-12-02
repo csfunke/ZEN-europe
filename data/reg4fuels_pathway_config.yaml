@@ -7,7 +7,7 @@ system:
   use_rolling_horizon: true
   aggregated_time_steps_per_year: 100
   conduct_time_series_aggregation: true
-  years_in_rolling_horizon: 2
+  years_in_rolling_horizon: 1
   years_in_decision_horizon: 1
 # dataset-specific, type-checked settings (see zen_europe/settings/).
 # their defaults live in the category classes, so only overrides belong here.
@@ -18,9 +18,9 @@ settings:
   output:
     path: C:\Users\funkec\Documents\GITHUB\02_Projects\20_Reg4uels\Models_Reg4Fuels
   time:
-    reference_year: 2025
+    reference_year: 2030
     last_year: 2050
-    interval_between_years: 5
+    interval_between_years: 10
     time_series_year: 2019
     #capacity_existing_base_year: 2025
   calibration:
