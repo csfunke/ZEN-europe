@@ -37,7 +37,7 @@ settings:
     use_carbon_budget: false
     use_carbon_annual_limit: true
   investment:
-    use_diffusion_rates: true
+    use_diffusion_rates: false
     use_inf_spillover_rate: true
     account_for_offshore_transport: true
     use_nuclear_phase_out: false
