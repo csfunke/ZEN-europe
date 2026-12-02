@@ -16,6 +16,7 @@ from zen_europe.datasets.datasets.financial.ECB import ECBInflation
 from zen_europe.reg4fuels import (
     ABUNDANT_SUBSTITUTES_SCENARIOS,
     SCARCE_SUBSTITUTES_SCENARIOS,
+    select_reg4fuels_scenarios,
 )
 
 
@@ -57,6 +58,7 @@ class Biomass(Carrier):
         if (
             self.settings.scenario.sensitivity_biomass
             or self.settings.scenario.sensitivity_reg4fuels
+            or self.settings.scenario.sensitivity_reg4fuels_expensive
         ):
             scenarios = []
             if self.settings.scenario.sensitivity_biomass:
@@ -78,7 +80,10 @@ class Biomass(Carrier):
                         ),
                     ]
                 )
-            if self.settings.scenario.sensitivity_reg4fuels:
+            if (
+                self.settings.scenario.sensitivity_reg4fuels
+                or self.settings.scenario.sensitivity_reg4fuels_expensive
+            ):
                 scenarios.extend(
                     enspreso.get_availability_import_scenario(
                         element=self,
@@ -87,7 +92,9 @@ class Biomass(Carrier):
                         ens_scenario="ENS_Low",
                         suffix="low",
                     )
-                    for name in SCARCE_SUBSTITUTES_SCENARIOS
+                    for name in select_reg4fuels_scenarios(
+                        self.settings.scenario, SCARCE_SUBSTITUTES_SCENARIOS
+                    )
                 )
                 scenarios.extend(
                     enspreso.get_availability_import_scenario(
@@ -97,7 +104,9 @@ class Biomass(Carrier):
                         ens_scenario="ENS_High",
                         suffix="high",
                     )
-                    for name in ABUNDANT_SUBSTITUTES_SCENARIOS
+                    for name in select_reg4fuels_scenarios(
+                        self.settings.scenario, ABUNDANT_SUBSTITUTES_SCENARIOS
+                    )
                 )
             attr.add_scenarios(scenarios)
         return attr

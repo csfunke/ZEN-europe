@@ -13,7 +13,10 @@ from zen_europe.datasets.datasets.technology.dea_carbon_transport import (
 from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt import (
     TechnologyDiffusionMannhardt,
 )
-from zen_europe.reg4fuels import ABUNDANT_SUBSTITUTES_SCENARIOS
+from zen_europe.reg4fuels import (
+    ABUNDANT_SUBSTITUTES_SCENARIOS,
+    select_reg4fuels_scenarios,
+)
 from zen_europe.utils.constants import Constants
 
 if TYPE_CHECKING:
@@ -134,7 +137,9 @@ class CarbonPipeline(TransportTechnology):
                 Scenario(name, df=capacity, suffix="scenario")
                 for name in (
                     "carbon_pipeline",
-                    *ABUNDANT_SUBSTITUTES_SCENARIOS,
+                    *select_reg4fuels_scenarios(
+                        self.settings.scenario, ABUNDANT_SUBSTITUTES_SCENARIOS
+                    ),
                 )
             ]
         )

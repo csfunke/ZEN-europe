@@ -22,6 +22,7 @@ from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt impo
 from zen_europe.reg4fuels import (
     ABUNDANT_SUBSTITUTES_SCENARIOS,
     SCARCE_SUBSTITUTES_SCENARIOS,
+    select_reg4fuels_scenarios,
 )
 
 if TYPE_CHECKING:
@@ -216,7 +217,10 @@ class CarbonStorage(ConversionTechnology):
 
     def _add_reg4fuels_capacity_scenarios(self, attr: Attribute) -> Attribute:
         """Add the Reg4Fuels low/high annual CO2-storage potentials."""
-        if not self.settings.scenario.sensitivity_reg4fuels:
+        if not (
+            self.settings.scenario.sensitivity_reg4fuels
+            or self.settings.scenario.sensitivity_reg4fuels_expensive
+        ):
             return attr
         potential = cast(pd.Series, attr.df)
         annual_potential_mt = float(potential.sum()) * 8760 / 1000
@@ -228,11 +232,15 @@ class CarbonStorage(ConversionTechnology):
         attr.add_scenarios(
             [
                 Scenario(name, df=low, suffix="low")
-                for name in SCARCE_SUBSTITUTES_SCENARIOS
+                for name in select_reg4fuels_scenarios(
+                    self.settings.scenario, SCARCE_SUBSTITUTES_SCENARIOS
+                )
             ]
             + [
                 Scenario(name, df=high, suffix="high")
-                for name in ABUNDANT_SUBSTITUTES_SCENARIOS
+                for name in select_reg4fuels_scenarios(
+                    self.settings.scenario, ABUNDANT_SUBSTITUTES_SCENARIOS
+                )
             ]
         )
         return attr

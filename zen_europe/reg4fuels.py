@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from zen_creator import AssumptionInformation, Attribute, Model, Scenario
 
+from zen_europe.settings.scenario import ScenarioSettings
+
 CHEAP_H2_SCENARIOS = (
     "cheap_h2_scarce_substitutes",
     "cheap_h2_abundant_substitutes",
@@ -36,6 +38,24 @@ EXPENSIVE_RENEWABLES_SCENARIOS = (
     "expensive_h2_scarce_substitutes_expensive_renewables",
     "expensive_h2_abundant_substitutes_expensive_renewables",
 )
+
+
+def select_reg4fuels_scenarios(
+    settings: ScenarioSettings, scenarios: tuple[str, ...]
+) -> tuple[str, ...]:
+    """Return standard scenarios and, when requested, expensive variants."""
+    return tuple(
+        name
+        for name in scenarios
+        if (
+            settings.sensitivity_reg4fuels_expensive
+            if name in EXPENSIVE_RENEWABLES_SCENARIOS
+            else (
+                settings.sensitivity_reg4fuels
+                or settings.sensitivity_reg4fuels_expensive
+            )
+        )
+    )
 
 
 def apply_reg4fuels_extensions(model: Model) -> None:

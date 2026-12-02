@@ -132,7 +132,7 @@ class WindOnshore(ConversionTechnology):
             settings=self.settings, source_path=self.source_path
         )
         attr = tech_db.get_capex_specific_conversion(self)
-        if self.settings.scenario.sensitivity_reg4fuels:
+        if self.settings.scenario.sensitivity_reg4fuels_expensive:
             data = pd.Series(
                 [cast(float, attr.default_value) * 1.4],
                 index=pd.Index(["CH"], name="node"),

@@ -12,7 +12,11 @@ from zen_creator.elements import Carrier
 from zen_creator.utils.attribute import Attribute
 
 from zen_europe.datasets.datasets.financial.ECB import ECBInflation
-from zen_europe.reg4fuels import CHEAP_H2_SCENARIOS, EXPENSIVE_H2_SCENARIOS
+from zen_europe.reg4fuels import (
+    CHEAP_H2_SCENARIOS,
+    EXPENSIVE_H2_SCENARIOS,
+    select_reg4fuels_scenarios,
+)
 
 
 class Hydrogen(Carrier):
@@ -57,15 +61,22 @@ class Hydrogen(Carrier):
         reference_price = (low_price + high_price) / 2
 
         scenarios = None
-        if self.settings.scenario.sensitivity_reg4fuels:
+        if (
+            self.settings.scenario.sensitivity_reg4fuels
+            or self.settings.scenario.sensitivity_reg4fuels_expensive
+        ):
             scenarios = [
                 *[
                     Scenario(name, default_op=low_price / reference_price)
-                    for name in CHEAP_H2_SCENARIOS
+                    for name in select_reg4fuels_scenarios(
+                        self.settings.scenario, CHEAP_H2_SCENARIOS
+                    )
                 ],
                 *[
                     Scenario(name, default_op=high_price / reference_price)
-                    for name in EXPENSIVE_H2_SCENARIOS
+                    for name in select_reg4fuels_scenarios(
+                        self.settings.scenario, EXPENSIVE_H2_SCENARIOS
+                    )
                 ],
             ]
         return self.price_import.set_data(
