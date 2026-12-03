@@ -22,7 +22,7 @@ from zen_europe.utils.constants import Constants
 if TYPE_CHECKING:
     from zen_creator.model import Model
 
-from zen_creator import Scenario
+from zen_creator import MetaData, Scenario, SourceInformation
 from zen_creator.datasets.datasets.metadata import AssumptionInformation
 from zen_creator.elements import TransportTechnology
 from zen_creator.utils.attribute import Attribute
@@ -33,8 +33,11 @@ class CarbonPipeline(TransportTechnology):
     transport technology."""
 
     name: str = "carbon_pipeline"
-    SWITZERLAND_GERMANY_CAPACITY = 1_500.0  # tCO2/h
-    SWITZERLAND_GERMANY_CONSTRUCTION_YEAR = 2040
+    SWITZERLAND_GERMANY_TRANSPORT_TONNES_PER_YEAR = {
+        2040: 3_552_000.0,
+        2045: 5_501_000.0,
+        2050: 7_008_000.0,
+    }
     SWITZERLAND_GERMANY_EDGES = ("CH-DE", "DE-CH")
 
     def __init__(self, model: Model, power_unit: str = "tCO2/h"):
@@ -93,15 +96,15 @@ class CarbonPipeline(TransportTechnology):
 
     def _set_capacity_existing(self) -> Attribute:
         """Add the planned Switzerland-Germany carbon pipeline to scenarios."""
-        attr = self.capacity_existing
         if not self.settings.investment.use_existing_capacities:
-            return attr.set_data(
+            return self.capacity_existing.set_data(
                 default_value=0,
                 source=AssumptionInformation(
                     description="We do not consider existing capacities.",
                 ),
             )
 
+        attr = self.capacity_existing
         set_edges = self.model.energy_system.set_edges.df
         if set_edges is None:
             raise ValueError(
@@ -111,24 +114,61 @@ class CarbonPipeline(TransportTechnology):
         edges = [
             edge for edge in self.SWITZERLAND_GERMANY_EDGES if edge in set_edges.index
         ]
+        capacity_additions = {}
+        previous_transport_tonnes = 0.0
+        for year, transport_tonnes in sorted(
+            self.SWITZERLAND_GERMANY_TRANSPORT_TONNES_PER_YEAR.items()
+        ):
+            capacity_additions[year] = (
+                transport_tonnes - previous_transport_tonnes
+            ) / Constants.HOURS_PER_YEAR
+            previous_transport_tonnes = transport_tonnes
+
         index = pd.MultiIndex.from_product(
-            [edges, [self.SWITZERLAND_GERMANY_CONSTRUCTION_YEAR]],
+            [edges, capacity_additions],
             names=["edge", "year_construction"],
         )
         capacity = pd.Series(
-            self.SWITZERLAND_GERMANY_CAPACITY,
+            [
+                capacity_additions[year]
+                for _edge in edges
+                for year in capacity_additions
+            ],
             index=index,
             name="capacity_existing",
+            dtype=float,
         )
         attr.set_data(
             default_value=0,
             unit="tCO2/h",
-            source=AssumptionInformation(
+            source=SourceInformation(
                 description=(
                     "The carbon_pipeline and abundant-substitutes scenarios "
                     "assume a carbon pipeline between Switzerland and Germany "
-                    "with 1 ktCO2/h of capacity in both directions from "
-                    "construction year 2041."
+                    "in both directions. Following Scenario 1 (foreign "
+                    "storage), cumulative capacity is 3,552 ktCO2/year "
+                    "(405.479 tCO2/h) in 2040 and 7,008 ktCO2/year "
+                    "(800 tCO2/h) in 2050. The 2050 construction vintage "
+                    "contains only the incremental capacity because existing "
+                    "capacity vintages accumulate."
+                ),
+                metadata=MetaData(
+                    name="Albicker2023_CCS_Costs_Switzerland",
+                    title="Kostenschätzung für ein CCS-System für die Schweiz bis 2050",
+                    author=[
+                        "Martin Albicker", 
+                        "Martin Eichler", 
+                        "Leon Flöer", 
+                        "Pascal Hader", 
+                        "Alexandra Zwankhuizen"
+                    ],
+                    publication="Bundesamt für Umwelt",
+                    publication_year=2023,
+                    url=(
+                        "https://www.bafu.admin.ch/dam/en/sd-web/"
+                        "3VQXcVBK6GRB/kostenschaetzung-fuer-ein-ccs-system-"
+                        "fuer-die-schweiz-bis-2050.pdf"
+                    ),
                 ),
             ),
         )
