@@ -1,5 +1,5 @@
 models:
-  Reg4Fuels_V31:
+  Reg4Fuels_V32:
     settings:
       scenario:
         sensitivity_reg4fuels: true
