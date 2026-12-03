@@ -33,8 +33,8 @@ class CarbonPipeline(TransportTechnology):
     transport technology."""
 
     name: str = "carbon_pipeline"
-    SWITZERLAND_GERMANY_CAPACITY = 1_000.0  # tCO2/h
-    SWITZERLAND_GERMANY_CONSTRUCTION_YEAR = 2041
+    SWITZERLAND_GERMANY_CAPACITY = 1_500.0  # tCO2/h
+    SWITZERLAND_GERMANY_CONSTRUCTION_YEAR = 2040
     SWITZERLAND_GERMANY_EDGES = ("CH-DE", "DE-CH")
 
     def __init__(self, model: Model, power_unit: str = "tCO2/h"):
