@@ -117,17 +117,17 @@ class HydrogenPipeline(TransportTechnology):
         edges = Edges(source_path=self.source_path)
         return edges.get_capacity_limit_offshore(self)
 
-    def _set_capacity_existing(self) -> Attribute:
-        """Add the planned 2040 hydrogen backbone to cheap-H2 scenarios."""
-        if not self.settings.investment.use_existing_capacities:
-            return self.capacity_existing
-        scenario_names = select_reg4fuels_scenarios(
-            self.settings.scenario, CHEAP_H2_SCENARIOS
-        ) 
-        if not scenario_names:
-            return self.capacity_existing
-        backbone = TYNDP2024HydrogenInfrastructure(source_path=self.source_path)
-        return backbone.get_capacity_existing_pipeline(self, scenario_names)
+    # def _set_capacity_existing(self) -> Attribute:
+    #     """Add the planned 2040 hydrogen backbone to cheap-H2 scenarios."""
+    #     if not self.settings.investment.use_existing_capacities:
+    #         return self.capacity_existing
+    #     scenario_names = select_reg4fuels_scenarios(
+    #         self.settings.scenario, CHEAP_H2_SCENARIOS
+    #     ) 
+    #     if not scenario_names:
+    #         return self.capacity_existing
+    #     backbone = TYNDP2024HydrogenInfrastructure(source_path=self.source_path)
+    #     return backbone.get_capacity_existing_pipeline(self, scenario_names)
 
     def _set_max_diffusion_rate(self) -> Attribute:
         """
