@@ -15,6 +15,10 @@ from zen_europe.datasets.datasets.technology.ec_pci_pmi_list import (
 from zen_europe.datasets.datasets.technology.technology_diffusion_mannhardt import (
     TechnologyDiffusionMannhardt,
 )
+from zen_europe.datasets.datasets.technology.tyndp_2024_hydrogen_infrastructure import (
+    TYNDP2024HydrogenInfrastructure,
+)
+from zen_europe.reg4fuels import CHEAP_H2_SCENARIOS, select_reg4fuels_scenarios
 
 if TYPE_CHECKING:
     from zen_creator.model import Model
@@ -113,6 +117,18 @@ class HydrogenPipeline(TransportTechnology):
         edges = Edges(source_path=self.source_path)
         return edges.get_capacity_limit_offshore(self)
 
+    def _set_capacity_existing(self) -> Attribute:
+        """Add the planned 2040 hydrogen backbone to cheap-H2 scenarios."""
+        if not self.settings.investment.use_existing_capacities:
+            return self.capacity_existing
+        scenario_names = select_reg4fuels_scenarios(
+            self.settings.scenario, CHEAP_H2_SCENARIOS
+        )
+        if not scenario_names:
+            return self.capacity_existing
+        backbone = TYNDP2024HydrogenInfrastructure(source_path=self.source_path)
+        return backbone.get_capacity_existing_pipeline(self, scenario_names)
+
     def _set_max_diffusion_rate(self) -> Attribute:
         """
         Sets the maximum diffusion rate of hydrogen pipeline.
@@ -123,6 +139,3 @@ class HydrogenPipeline(TransportTechnology):
         return diffusion_rates.get_max_diffusion_rate(self)
 
     # ---------- Attributes that still have to be ported ----------
-
-    # TODO: capacity_existing stays 0, as the legacy pipeline models no
-    # existing hydrogen network.
