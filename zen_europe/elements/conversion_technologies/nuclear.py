@@ -40,6 +40,7 @@ class Nuclear(ConversionTechnology):
     name: str = "nuclear"
 
     NUCLEAR_PSR_TYPE = "B14"
+    SWISS_LIFETIME_REDUCTION = 20
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
@@ -77,10 +78,10 @@ class Nuclear(ConversionTechnology):
         """
         if self.settings.investment.use_extended_nuclear_lifetime:
             attr = self.lifetime.set_data(
-                default_value=60,
+                default_value=80,
                 source=AssumptionInformation(
                     description=(
-                        "The nuclear lifetime is extended to 60 years for the "
+                        "The nuclear lifetime is extended to 80 years for the "
                         "Reg4Fuels assumptions."
                     )
                 ),
@@ -182,7 +183,33 @@ class Nuclear(ConversionTechnology):
         """
         if self.settings.investment.use_existing_capacities:
             powerplantmatching = PowerPlantMatching(source_path=self.source_path)
-            return powerplantmatching.get_capacity_existing(self)
+            data = powerplantmatching.calculate_capacity_existing(self)
+            description = (
+                "The existing capacity data is derived from the PowerPlantMatching "
+                "dataset."
+            )
+            if self.settings.calibration.use_swiss_calibration:
+                capacity_table = data.reset_index()
+                swiss_units = capacity_table["node"] == "CH"
+                capacity_table.loc[
+                    swiss_units, "year_construction"
+                ] -= self.SWISS_LIFETIME_REDUCTION
+                data = capacity_table.set_index(["node", "year_construction"])[
+                    "capacity_existing"
+                ]
+                description += (
+                    " Swiss construction years are shifted back by 20 years so that "
+                    "the global 80-year lifetime results in a 60-year effective "
+                    "lifetime in Switzerland."
+                )
+            return self.capacity_existing.set_data(
+                df=data,
+                source=SourceInformation(
+                    description=description,
+                    metadata=powerplantmatching.metadata,
+                ),
+                unit="GW",
+            )
         else:
             attr = self.capacity_existing
             attr.set_data(
