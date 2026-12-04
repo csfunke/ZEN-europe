@@ -40,7 +40,7 @@ class Nuclear(ConversionTechnology):
     name: str = "nuclear"
 
     NUCLEAR_PSR_TYPE = "B14"
-    SWISS_LIFETIME_REDUCTION = 20
+    SWISS_LIFETIME_REDUCTION = 30
 
     def __init__(self, model: Model, power_unit: str = "MW"):
         super().__init__(model=model, power_unit=power_unit)
