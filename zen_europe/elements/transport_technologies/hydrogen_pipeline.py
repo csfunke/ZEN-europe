@@ -123,7 +123,7 @@ class HydrogenPipeline(TransportTechnology):
             return self.capacity_existing
         scenario_names = select_reg4fuels_scenarios(
             self.settings.scenario, CHEAP_H2_SCENARIOS
-        )
+        ) 
         if not scenario_names:
             return self.capacity_existing
         backbone = TYNDP2024HydrogenInfrastructure(source_path=self.source_path)
